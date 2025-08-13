@@ -1,0 +1,48 @@
+USE Uvvsoft;
+
+
+CREATE TABLE Empresa4(
+	Emp_Id INT PRIMARY KEY identity(1,1),
+	Emp_Tipo INT NOT NULL,
+	Emp_Nome VARCHAR(50) NOT NULL,
+	Emp_Tipo_Pessoa INT NOT NULL,
+	Emp_CNPJ_CPF VARCHAR(20) NOT NULL,
+	Emp_Email VARCHAR(69) NOT NULL,
+	Emp_Tel VARCHAR(35) NOT NULL,
+	Emp_Rua VARCHAR(50) NOT NULL,
+	Emp_Num_Rua INT,
+	Emp_Bairro VARCHAR(60) NOT NULL,
+	Emp_Cidade VARCHAR(60) NOT NULL,
+	Emp_Estado VARCHAR(60) NOT NULL,
+	Emp_Pais VARCHAR(60) NOT NULL,
+	Emp_CEP VARCHAR(60) NOT NULL
+);
+
+CREATE TABLE Cadastro_Banco4(
+	CB_Id INT PRIMARY KEY identity(1,1),
+	CB_Saldo_Atual FLOAT NOT NULL,
+	CB_Nome VARCHAR(60) NOT NULL
+);
+
+CREATE TABLE Contas_Pagar4(
+	CP_Id INT PRIMARY KEY identity(1,1) NOT NULL,
+	Emp_Id INT,
+	CB_Id INT,
+	CP_Valor FLOAT NOT NULL,
+	CP_Data_Venc DATE NOT NULL,
+	CP_Data_Emiss DATE NOT NULL,
+	CP_Cod_Barra INT NOT NULL,
+    CONSTRAINT CP_FK_Emp_Id4 FOREIGN KEY(Emp_Id) REFERENCES Empresa4(Emp_Id),
+    CONSTRAINT CP_FK_CB_Id4 FOREIGN KEY(CB_Id) REFERENCES Cadastro_Banco4(CB_Id)
+);
+
+CREATE TABLE Contas_Receber4(
+	CR_Id INT PRIMARY KEY identity(1,1),
+    Emp_Id INT,
+    CB_Id INT,
+    CR_Data_Venc DATE NOT NULL,
+    CR_Data_Emiss DATE NOT NULL,
+    CR_Cod_Barra INT NOT NULL,
+    CONSTRAINT CR_FK_Emp_Id4 FOREIGN KEY(Emp_Id) REFERENCES Empresa4(Emp_Id),
+    CONSTRAINT CR_FK_CB_Id4 FOREIGN KEY(CB_Id) REFERENCES Cadastro_Banco4(CB_Id)
+);
